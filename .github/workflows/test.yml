@@ -1,0 +1,24 @@
+# Runs in the public bulwark-scan repository: build, type-check and test on
+# every push and pull request, and check that the committed bundles are fresh.
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm run build
+      - run: git diff --exit-code dist/ || (echo "::error::dist/ is stale. Run npm run build and commit it." && exit 1)
+      - run: npm test

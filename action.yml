@@ -1,0 +1,50 @@
+name: Bulwark PQC scan
+author: Cloud Strategy
+description: Find quantum-vulnerable cryptography. Comments on what a pull request adds and can upload scans to Bulwark.
+inputs:
+  path:
+    description: Folder to scan, relative to the repository root.
+    default: "."
+  framework:
+    description: "nist (NIST PQC) or cnsa (CNSA 2.0): decides what counts as OK vs needs review."
+    default: nist
+  exclude:
+    description: Extra directory names or relative paths to skip, one per line or comma-separated.
+    default: ""
+  fail-on:
+    description: "Fail the check if the PR adds (or, on push, the scan has) findings at or above: vulnerable, weak or review. none never fails."
+    default: none
+  comment:
+    description: Comment on pull requests (true or false).
+    default: "true"
+  github-token:
+    description: Token for the pull request comment. Needs pull-requests write.
+    default: ${{ github.token }}
+  upload:
+    description: "When to upload to Bulwark: auto (pushes to the default branch), always, or never."
+    default: auto
+  bulwark-url:
+    description: Bulwark base URL. Leave the default unless you were given another one.
+    default: https://auditor.cloudstrategy.ai
+  bulwark-token:
+    description: A Bulwark token with the purpose "CI scan upload", from a secret. Leave empty to scan and comment without uploading.
+    default: ""
+outputs:
+  new-findings:
+    description: Findings the pull request adds (0 outside pull requests).
+  vulnerable:
+    description: Quantum-vulnerable findings reported (new ones on a pull request).
+  weak:
+    description: Weak findings reported.
+  review:
+    description: Findings to review.
+  ok:
+    description: OK findings.
+  scan-run-id:
+    description: The Bulwark scan id, when uploaded.
+runs:
+  using: node24
+  main: dist/action.cjs
+branding:
+  icon: shield
+  color: blue

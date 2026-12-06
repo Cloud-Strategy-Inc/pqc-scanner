@@ -1,0 +1,49 @@
+{
+  "name": "bulwark-scan",
+  "version": "1.0.0",
+  "description": "Find quantum-vulnerable cryptography in source code and TLS endpoints, with post-quantum migration advice and a CycloneDX CBOM.",
+  "license": "AGPL-3.0-only",
+  "keywords": [
+    "post-quantum",
+    "pqc",
+    "cryptography",
+    "cbom",
+    "cyclonedx",
+    "ml-kem",
+    "ml-dsa",
+    "cnsa",
+    "security",
+    "scanner"
+  ],
+  "homepage": "https://auditor.cloudstrategy.ai",
+  "bin": {
+    "bulwark-scan": "dist/cli.cjs"
+  },
+  "files": [
+    "dist/cli.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "node build.mjs && tsx --test test/*.test.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Cloud-Strategy-Inc/pqc-scanner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Cloud-Strategy-Inc/pqc-scanner/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^20.16.0",
+    "esbuild": "0.28.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
